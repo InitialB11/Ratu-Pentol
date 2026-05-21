@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ratu Pentol - Pedas, Gurih, Mantap!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&family=Fredoka+One&family=Quicksand:wght@500;700&display=swap');
+
+        :root {
+            --bg-color: #FFF5E6;
+            --clay-white: #FFFBF0;
+            --clay-accent: #FF6B6B;
+            --clay-yellow: #FFD93D;
+            --clay-green: #6BCB77;
+            --clay-orange: #FF8C42;
+            --text-dark: #2D3436;
+            --text-light: #8B7355;
+            --cream: #F5EBE0;
+            --brown: #6B4423;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Quicksand', 'Nunito', sans-serif; }
+        
+        html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+        
+        body { 
+         /* Ganti background lamanya pakai gambar kayu */
+        background-image: url('kayu.jpg'); /* Sesuaikan sama nama file gambar kayu kamu */
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+    
+        color: var(--text-dark); 
+        padding-top: 80px;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed; 
+            top: 0; 
+            width: 100%; 
+            height: 80px; 
+            background: linear-gradient(135deg, #FFD93D 0%, #FF8C42 100%);
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 0 5%;
+            z-index: 1000; 
+            box-shadow: 0 4px 15px rgba(107, 68, 35, 0.2);
+            border-bottom: 4px solid var(--brown);
+        }
+        
+        .logo { 
+            font-size: 2rem; 
+            font-weight: 900; 
+            color: white; 
+            text-shadow: 3px 3px 0 var(--brown);
+            font-family: 'Fredoka One', cursive;
+            letter-spacing: 1px;
+        }
+        
+        .nav-links { 
+            display: flex; 
+            gap: 2rem; 
+            list-style: none; 
+        }
+        
+        .nav-links li a { 
+            text-decoration: none; 
+            color: white; 
+            font-weight: 700; 
+            transition: all 0.3s;
+            text-shadow: 2px 2px 0 rgba(107, 68, 35, 0.3);
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+        
+        .nav-links li a:hover { 
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .cart-btn {
+            background: linear-gradient(135deg, #6BCB77 0%, #4CAF50 100%);
+            color: white; 
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px; 
+            font-weight: 800; 
+            text-decoration: none;
+            box-shadow: 0 4px 0 #2E7D32, 0 6px 10px rgba(0,0,0,0.2);
+            transition: all 0.2s; 
+            cursor: pointer;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 3px solid white;
+        }
+        
+        .cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #2E7D32, 0 8px 15px rgba(0,0,0,0.3);
+        }
+        
+        .cart-btn:active { 
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #2E7D32, 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .cart-icon-svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        /* --- HERO BANNER --- */
+        .hero-section { 
+            padding: 3rem 5%; 
+            max-width: 1200px; 
+            margin: auto; 
+        }
+        
+        .hero-banner {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8C42 50%, #FFD93D 100%);
+            border-radius: 30px; 
+            padding: 4rem 2rem;
+            text-align: center; 
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4), 
+                        inset 0 -5px 20px rgba(0,0,0,0.1);
+            border: 5px solid white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-banner::before {
+            content: '🌶️';
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.1;
+            top: -20px;
+            right: 20px;
+            transform: rotate(15deg);
+        }
+        
+        .hero-banner::after {
+            content: '🍜';
+            position: absolute;
+            font-size: 6rem;
+            opacity: 0.1;
+            bottom: -10px;
+            left: 30px;
+            transform: rotate(-10deg);
+        }
+        
+        .hero-banner h1 { 
+            font-size: 3.5rem; 
+            margin-bottom: 1rem; 
+            text-shadow: 4px 4px 0 rgba(107, 68, 35, 0.3);
+            font-family: 'Fredoka One', cursive;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-banner p {
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- TABS --- */
+        .category-tabs { 
+            display: flex; 
+            justify-content: center; 
+            gap: 1.5rem; 
+            margin: 3rem 0; 
+            flex-wrap: wrap; 
+        }
+        
+        .clay-tab {
+            background: white; 
+            padding: 1rem 2.5rem; 
+            border-radius: 50px;
+            font-weight: 700; 
+            color: var(--brown); 
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--cream), 0 6px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            font-family: 'Quicksand', sans-serif;
+        }
+        
+        .clay-tab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 0 var(--cream), 0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        .clay-tab.active { 
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8C42 100%);
+            color: white; 
+            box-shadow: 0 4px 0 #C44536, 0 6px 15px rgba(255, 107, 107, 0.4);
+            border-color: white;
+        }
+
+        /* --- GRID PRODUK --- */
+        .menu-section { 
+            padding: 0 5% 5rem 5%; 
+            max-width: 1200px; 
+            margin: auto; 
+        }
+        
+        .menu-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 2.5rem; 
+        }
+        
+        .clay-card {
+            background: white; 
+            border-radius: 25px; 
+            padding: 1.5rem;
+            display: flex; 
+            flex-direction: column; 
+            box-shadow: 0 8px 20px rgba(107, 68, 35, 0.15);
+            transition: all 0.3s ease;
+            border: 3px solid var(--cream);
+            position: relative;
+        }
+        
+        .clay-card::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 2px dashed var(--cream);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+        
+        .clay-card:hover { 
+            transform: translateY(-10px) rotate(1deg);
+            box-shadow: 0 15px 35px rgba(107, 68, 35, 0.2);
+        }
+        
+        .product-img {
+            width: 100%; 
+            height: 180px; 
+            background-color: var(--cream); 
+            border-radius: 20px; 
+            margin-bottom: 1.5rem;
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            font-size: 4rem; 
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+            border: 3px solid var(--cream);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-info h3 { 
+            font-size: 1.4rem; 
+            margin-bottom: 0.5rem;
+            color: var(--brown);
+            font-family: 'Fredoka One', cursive;
+        }
+        
+        .product-info p { 
+            color: var(--text-light); 
+            font-size: 0.95rem; 
+            margin-bottom: 1.5rem; 
+            line-height: 1.5; 
+        }
+        
+        .card-bottom { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-top: auto; 
+        }
+        
+        .price { 
+            font-size: 1.4rem; 
+            font-weight: 900; 
+            color: var(--clay-accent);
+            font-family: 'Fredoka One', cursive;
+        }
+        
+        .add-btn {
+            background: linear-gradient(135deg, #FFD93D 0%, #FF8C42 100%);
+            color: white; 
+            border: none; 
+            width: 45px; 
+            height: 45px;
+            border-radius: 50%; 
+            font-size: 1.8rem; 
+            font-weight: bold; 
+            cursor: pointer;
+            box-shadow: 0 4px 0 #E67E22, 0 6px 10px rgba(0,0,0,0.2);
+            position: relative; 
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+        
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #E67E22, 0 8px 15px rgba(0,0,0,0.3);
+        }
+        
+        .add-btn:active { 
+            transform: translateY(4px) scale(0.95); 
+            box-shadow: 0 0 0 #E67E22, 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: linear-gradient(135deg, #6B4423 0%, #8B6914 100%);
+            padding: 4rem 5% 2rem 5%; 
+            border-top: 5px solid var(--clay-yellow);
+            margin-top: 3rem; 
+            color: white;
+            position: relative;
+        }
+        
+        footer::before {
+            content: '🍴';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            opacity: 0.3;
+        }
+        
+        .footer-container { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 3rem; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            text-align: left; 
+        }
+        
+        .footer-col h3 { 
+            font-size: 1.3rem; 
+            margin-bottom: 1.5rem; 
+            color: var(--clay-yellow); 
+            text-transform: uppercase; 
+            font-weight: 900;
+            font-family: 'Fredoka One', cursive;
+            letter-spacing: 1px;
+        }
+        
+        .footer-links { list-style: none; }
+        
+        .footer-links li { margin-bottom: 0.8rem; }
+        
+        .footer-links a { 
+            text-decoration: none; 
+            color: var(--cream); 
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .footer-links a:hover {
+            color: var(--clay-yellow);
+            transform: translateX(5px);
+        }
+        
+        .footer-center { 
+            text-align: center; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+        }
+        
+        .footer-center .brand-logo { 
+            font-size: 2.8rem; 
+            font-weight: 900; 
+            color: var(--clay-yellow); 
+            margin-bottom: 0.5rem;
+            font-family: 'Fredoka One', cursive;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+        }
+        
+        .footer-center .delivery-number { 
+            font-size: 2rem; 
+            font-weight: 900; 
+            color: var(--clay-green); 
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+            background: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            margin-top: 10px;
+            border: 3px dashed var(--clay-yellow);
+        }
+        
+        .social-icons { 
+            display: flex; 
+            gap: 1rem; 
+            margin-bottom: 1.5rem; 
+        }
+        
+        .social-icon { 
+            background: white; 
+            width: 50px; 
+            height: 50px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            border-radius: 50%; 
+            text-decoration: none; 
+            font-size: 1.8rem; 
+            box-shadow: 0 4px 0 var(--brown), 0 6px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px) rotate(10deg);
+            box-shadow: 0 6px 0 var(--brown), 0 10px 20px rgba(0,0,0,0.3);
+        }
+        
+        .footer-contact p {
+            color: var(--cream);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .footer-bottom { 
+            text-align: center; 
+            margin-top: 3rem; 
+            padding-top: 2rem; 
+            border-top: 3px dashed var(--cream); 
+            color: var(--cream); 
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* --- MODAL (KERANJANG & DETAIL) --- */
+        .modal-overlay {
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            background-color: rgba(107, 68, 35, 0.6); 
+            display: none;
+            justify-content: center; 
+            align-items: center; 
+            z-index: 9999; 
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-box {
+            background: linear-gradient(135deg, #FFFBF0 0%, #FFF5E6 100%);
+            width: 90%; 
+            max-width: 450px;
+            border-radius: 30px; 
+            padding: 2.5rem; 
+            display: flex; 
+            flex-direction: column;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-height: 80vh;
+            border: 5px solid var(--clay-yellow);
+            position: relative;
+        }
+        
+        .modal-box::before {
+            content: '🛒';
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        
+        .modal-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 1.5rem; 
+            border-bottom: 3px dashed var(--cream); 
+            padding-bottom: 1rem; 
+        }
+        
+        .modal-header h2 { 
+            color: var(--clay-accent); 
+            font-weight: 900;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+        }
+        
+        .close-btn { 
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8C42 100%);
+            border: none; 
+            font-size: 1.5rem; 
+            cursor: pointer; 
+            color: white; 
+            font-weight: bold;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            box-shadow: 0 3px 0 #C44536;
+            transition: all 0.2s;
+            position: relative; 
+            z-index: 10; 
+        }
+        
+        .close-btn:hover {
+            transform: rotate(90deg);
+        }
+        
+        .close-btn:active {
+            transform: rotate(90deg) translateY(3px);
+            box-shadow: 0 0 0 #C44536;
+        }
+        
+        .cart-items-container { 
+            overflow-y: auto; 
+            flex-grow: 1; 
+            padding-right: 10px; 
+            margin-bottom: 1.5rem; 
+        }
+        
+        .cart-item { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            background: white; 
+            padding: 1.2rem; 
+            border-radius: 20px; 
+            margin-bottom: 1rem; 
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border: 2px solid var(--cream);
+            transition: all 0.3s;
+        }
+        
+        .cart-item:hover {
+            transform: translateX(5px);
+            border-color: var(--clay-yellow);
+        }
+        
+        .cart-item-info h4 { 
+            font-size: 1.1rem; 
+            margin-bottom: 0.3rem;
+            color: var(--brown);
+            font-weight: 700;
+        }
+        
+        .cart-item-price { 
+            color: var(--clay-accent); 
+            font-weight: bold;
+            font-family: 'Fredoka One', cursive;
+        }
+
+        /* --- TOMBOL MINUS BARU --- */
+        .min-btn {
+            background: #FF6B6B;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            width: 28px;
+            height: 28px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 3px 0 #C44536;
+            transition: all 0.2s;
+        }
+
+        .min-btn:hover {
+            transform: translateY(-2px);
+            background: #FF4757;
+        }
+
+        .min-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 0 0 #C44536;
+        }
+        
+        .modal-footer { 
+            border-top: 3px dashed var(--cream); 
+            padding-top: 1.5rem; 
+            text-align: center; 
+        }
+        
+        .total-price { 
+            font-size: 1.8rem; 
+            font-weight: 900; 
+            color: var(--brown);
+            margin-bottom: 1rem;
+            font-family: 'Fredoka One', cursive;
+        }
+        
+        .checkout-btn {
+            background: linear-gradient(135deg, #6BCB77 0%, #4CAF50 100%);
+            color: white; 
+            border: none; 
+            width: 100%;
+            padding: 1.2rem; 
+            border-radius: 50px; 
+            font-size: 1.3rem; 
+            font-weight: bold; 
+            cursor: pointer;
+            box-shadow: 0 5px 0 #2E7D32, 0 8px 15px rgba(0,0,0,0.2);
+            transition: all 0.2s;
+            font-family: 'Quicksand', sans-serif;
+        }
+        
+        .checkout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 0 #2E7D32, 0 12px 20px rgba(0,0,0,0.3);
+        }
+        
+        .checkout-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 0 0 #2E7D32, 0 3px 8px rgba(0,0,0,0.2);
+        }
+
+        /* --- EFEK ANIMASI TERBANG --- */
+        .flying-item {
+            position: fixed; 
+            font-size: 2rem; 
+            z-index: 9999; 
+            pointer-events: none;
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55); 
+            opacity: 1; 
+            transform: scale(1.5); 
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        /* --- EFEK KERANJANG BERGETAR --- */
+        @keyframes bump {
+            0% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.2) rotate(-10deg); }
+            50% { transform: scale(1.1) rotate(10deg); }
+            75% { transform: scale(1.15) rotate(-5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        
+        .cart-bump { 
+            animation: bump 0.4s ease; 
+        }
+
+        /* --- ANIMASI SCROLL FADE-IN --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.tampil {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .clay-card.fade-in.tampil {
+            transition: opacity 0.8s ease-out, transform 0.3s ease; 
+        }
+
+        .clay-card.fade-in.tampil:hover {
+            transform: translateY(-10px) rotate(1deg);
+        }
+
+        /* Scrollbar custom */
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: var(--cream); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(135deg, var(--clay-accent), var(--clay-orange)); border-radius: 10px; border: 2px solid var(--cream); }
+        ::-webkit-scrollbar-thumb:hover { background: linear-gradient(135deg, var(--clay-orange), var(--clay-accent)); }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Ratu Pentol</div>
+        <ul class="nav-links">
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#menu-section" onclick="filterMenu('semua')">Menu</a></li>
+            <li><a href="promo.html">Promo</a></li>
+            <li><a href="https://www.google.com/maps/place/..." target="_blank">Lokasi</a></li>
+        </ul>
+        <a class="cart-btn" onclick="bukaKeranjang()">
+            <svg class="cart-icon-svg" viewBox="0 0 24 24">
+                <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+            </svg>
+            Keranjang <span id="cart-count"></span>
+        </a>
+    </nav>
+
+    <section class="hero-section" id="beranda">
+        <div class="hero-banner">
+            <h1>Pedas, Gurih, Mantap! </h1>
+            <p>by KARTIKA FOOD</p>
+        </div>
+    </section>
+
+    <section class="category-tabs fade-in" id="menu-section">
+        <div class="clay-tab active" onclick="filterMenu('semua')">🍴 Semua Menu</div>
+        <div class="clay-tab" onclick="filterMenu('kuah')"> Pentol Kuah</div>
+        <div class="clay-tab" onclick="filterMenu('minuman')">🥤 Minuman</div>
+    </section>
+
+    <section class="menu-section">
+        <div class="menu-grid">
+            
+            <div class="clay-card fade-in" data-kategori="kuah" style="cursor: pointer;" onclick="bukaDetailProduk('Pentol Kecil', 'Pentol daging ayam asli dengan kuah yang gurih dan sedap', 5000, 'PENTOL KECIL.png', '🔥')">
+                <div class="product-img" style="background-image: url('PENTOL KECIL.png'); background-size: cover; background-position: center;"></div>
+                <div class="product-info"><h3>Pentol Kecil</h3><p>Pentol daging ayam asli dengan kuah yang gurih dan sedap</p></div>
+                <div class="card-bottom"><span class="price">Rp5.000</span><button class="add-btn" onclick="tambahKeKeranjang(event, 'Pentol Kecil', 5000, '🔥')">+</button></div>
+            </div>
+
+            <div class="clay-card fade-in" data-kategori="kuah" style="cursor: pointer;" onclick="bukaDetailProduk('Pentol Tahu', 'Perpaduan pentol dan tahu yang nikmat.', 5000, 'PENTOL TAHU.png', '🔥')">
+                <div class="product-img" style="background-image: url('PENTOL\ TAHU.png'); background-size: cover; background-position: center;"></div>
+                <div class="product-info"><h3>Pentol Tahu</h3><p>Perpaduan antara pentol dan tahu yang nikmat.</p></div>
+                <div class="card-bottom"><span class="price">Rp5.000</span><button class="add-btn" onclick="tambahKeKeranjang(event, 'Pentol Tahu', 5000, '🔥')">+</button></div>
+            </div>
+
+            <div class="clay-card fade-in" data-kategori="kuah" style="cursor: pointer;" onclick="bukaDetailProduk('Pentol Keju', 'Perpaduan pentol dengan keju lumer yang nikmat', 5000, 'PENTOL KEJU.png', '🔥')">
+                <div class="product-img" style="background-image: url('PENTOL\ KEJU.png'); background-size: cover; background-position: center;"></div>
+                <div class="product-info"><h3>Pentol Keju</h3><p>Perpaduan pentol dengan keju yang nikmat.</p></div>
+                <div class="card-bottom"><span class="price">Rp6.000</span><button class="add-btn" onclick="tambahKeKeranjang(event, 'Pentol Keju', 6000, '🔥')">+</button></div>
+            </div>
+
+            <div class="clay-card fade-in" data-kategori="kuah" style="cursor: pointer;" onclick="bukaDetailProduk('Pentol Jamur', 'Perpaduan adonan pentol dan jamur yang sedap', 6000, 'PENTOL JAMUR.png', '🔥')">
+                <div class="product-img" style="background-image: url('PENTOL\ JAMUR.png'); background-size: cover; background-position: center;"></div>
+                <div class="product-info"><h3>Pentol Jamur</h3><p>Perpaduan adonan pentol dan jamur yang sedap</p></div>
+                <div class="card-bottom"><span class="price">Rp6.000</span><button class="add-btn" onclick="tambahKeKeranjang(event, 'Pentol Jamur', 6000, '🔥')">+</button></div>
+            </div>
+
+            <div class="clay-card fade-in" data-kategori="kuah" style="cursor: pointer;" onclick="bukaDetailProduk('Pentol Urat', 'Perpaduan adonan pentol dan urat sapi yang sedap', 6000, 'PENTOL URAT 1.png', '🔥')">
+                <div class="product-img" style="background-image: url('PENTOL\ URAT\ 1.png'); background-size: cover; background-position: center;"></div>
+                <div class="product-info"><h3>Pentol Urat</h3><p>Uratnya berasa, kenyalnya pas.</p></div>
+                <div class="card-bottom"><span class="price">Rp6.000</span><button class="add-btn" onclick="tambahKeKeranjang(event, 'Pentol Urat', 6000, '🔥')">+</button></div>
+            </div>
+
+            <div class="clay-card fade-in" data-kategori="kuah" style="cursor: pointer;" onclick="bukaDetailProduk('Pentol Puyuh', 'Perpaduan adonan pentol dan telur puyuh yang sedap', 7000, 'PENTOL PUYUH.png', '🔥')">
+                <div class="product-img" style="background-image: url('PENTOL\ PUYUH.png'); background-size: cover; background-position: center;"></div>
+                <div class="product-info"><h3>Pentol Puyuh</h3><p>Telur puyuh sangat berasa, kenyalnya pas.</p></div>
+                <div class="card-bottom"><span class="price">Rp7.000</span><button class="add-btn" onclick="tambahKeKeranjang(event, 'Pentol Puyuh', 7000, '🔥')">+</button></div>
+            </div>
+
+            <div class="clay-card fade-in" data-kategori="kuah" style="cursor: pointer;" onclick="bukaDetailProduk('Pentol Isi Daging', 'Pentol dengan isian daging ayam dan sapi yang sangat menggugah selera makan', 7000, 'PENTOL ISI DAGING.png', '🔥')">
+                <div class="product-img" style="background-image: url('PENTOL\ ISI\ DAGING.png'); background-size: cover; background-position: center;"></div>
+                <div class="product-info"><h3>Pentol Isi Daging</h3><p>Pentol dengan isian daging sapi dan ayam yang sangat menggugah selera makan</p></div>
+                <div class="card-bottom"><span class="price">Rp7.000</span><button class="add-btn" onclick="tambahKeKeranjang(event, 'Pentol Isi Daging', 7000, '🔥')">+</button></div>
+            </div>
+
+            <div class="clay-card fade-in" data-kategori="kuah" style="cursor: pointer;" onclick="bukaDetailProduk('Pentol Spesial', 'Uratnya berasa, kenyalnya pas', 15000, 'PENTOL SPESIAL 2.png', '🔥')">
+                <div class="product-img" style="background-image: url('PENTOL\ SPESIAL\ 2.png'); background-size: cover; background-position: center;"></div>
+                <div class="product-info"><h3>Pentol Spesial</h3><p>Pentol Spesial berisi pentol jamur,pentol keju, pentol urat</p></div>
+                <div class="card-bottom"><span class="price">Rp15.000</span><button class="add-btn" onclick="tambahKeKeranjang(event, 'Pentol Spesial', 15000, '🔥')">+</button></div>
+            </div>
+
+            <div class="clay-card fade-in" data-kategori="minuman" style="cursor: pointer;" onclick="bukaDetailProduk('Es Teh', 'Segar pelepas dahaga', 3000, 'ES TEH.jpg', '🍹')">
+                <div class="product-img" style="background-image: url('ES TEH.jpg'); background-size: cover; background-position: center;"></div>
+                <div class="product-info"><h3>Es Teh</h3><p>Segar pelepas dahaga.</p></div>
+                <div class="card-bottom"><span class="price">Rp3.000</span><button class="add-btn" onclick="tambahKeKeranjang(event, 'Es Teh', 3000, '🍹')">+</button></div>
+            </div>
+
+            <div class="clay-card fade-in" data-kategori="minuman" style="cursor: pointer;" onclick="bukaDetailProduk('Es Jeruk', 'Manis alami sekaya vitamin C', 4000, 'ES JERUK.jpg', '🍹')">
+                <div class="product-img" style="background-image: url('ES JERUK.jpg'); background-size: cover; background-position: center;"></div>
+                <div class="product-info"><h3>Es Jeruk</h3><p>Manis alami kaya vitamin C.</p></div>
+                <div class="card-bottom"><span class="price">Rp4.000</span><button class="add-btn" onclick="tambahKeKeranjang(event, 'Es Jeruk', 4000, '🍹')">+</button></div>
+            </div>
+
+            <div class="clay-card fade-in" data-kategori="minuman" style="cursor: pointer;" onclick="bukaDetailProduk('AIR MINERAL', 'Penetralisir rasa pedas', 3000, 'AIR MINERAL.jpg', '💧')">
+                <div class="product-img" style="background-image: url('AIR MINERAL.jpg'); background-size: cover; background-position: center;"></div>
+                <div class="product-info"><h3>Air Mineral</h3><p>Penetralisir rasa pedas.</p></div>
+                <div class="card-bottom"><span class="price">Rp3.000</span><button class="add-btn" onclick="tambahKeKeranjang(event, 'Air Mineral', 3000, '💧')">+</button></div>
+            </div>
+
+            <div class="clay-card fade-in" data-kategori="minuman" style="cursor: pointer;" onclick="bukaDetailProduk('Es Coklat', 'Manis coklat yang pekat', 5000, 'ES COKLAT.jpg', '🍹')">
+                <div class="product-img" style="background-image: url('ES\ COKLAT.jpg'); background-size: cover; background-position: center;"></div>
+                <div class="product-info"><h3>Es Coklat</h3><p>Manis coklat yang pekat.</p></div>
+                <div class="card-bottom"><span class="price">Rp5.000</span><button class="add-btn" onclick="tambahKeKeranjang(event, 'Es Coklat', 5000, '🍹')">+</button></div>
+            </div>
+
+            <div class="clay-card fade-in" data-kategori="minuman" style="cursor: pointer;" onclick="bukaDetailProduk('Es Greentea', 'Rasa teh hijau yang premium hingga aku ingin menambah lagi.', 5000, 'ES GREENTEA1.jpg', '🍹')">
+                <div class="product-img" style="background-image: url('ES\ GREENTEA1.jpg'); background-size: cover; background-position: center;"></div>
+                <div class="product-info"><h3>Es Greentea</h3><p>Rasa teh hijau premium.</p></div>
+                <div class="card-bottom"><span class="price">Rp5.000</span><button class="add-btn" onclick="tambahKeKeranjang(event, 'Es Greentea', 5000, '🍹')">+</button></div>
+            </div>
+
+            <div class="clay-card fade-in" data-kategori="minuman" style="cursor: pointer;" onclick="bukaDetailProduk('Es Vanilla', 'Rasa vanilla lembut dan sedap', 5000, 'ES VANILLA.jpg', '🍹')">
+                <div class="product-img" style="background-image: url('ES\ VANILLA.jpg'); background-size: cover; background-position: center;"></div>
+                <div class="product-info"><h3>Es Vanilla</h3><p>Lembut dan manis.</p></div>
+                <div class="card-bottom"><span class="price">Rp5.000</span><button class="add-btn" onclick="tambahKeKeranjang(event, 'Es Vanilla', 5000, '🍹')">+</button></div>
+            </div>
+
+            <div class="clay-card fade-in" data-kategori="minuman" style="cursor: pointer;" onclick="bukaDetailProduk('Es Kopi', 'Rasa kopi bikin mati tidak bisa tidur', 3000, 'ES KOPI.jpg', '☕')">
+                <div class="product-img" style="background-image: url('ES\ KOPI.jpg'); background-size: cover; background-position: center;"></div>
+                <div class="product-info"><h3>Es Kopi</h3><p>Bikin melek terus.</p></div>
+                <div class="card-bottom"><span class="price">Rp3.000</span><button class="add-btn" onclick="tambahKeKeranjang(event, 'Es Kopi', 3000, '☕')">+</button></div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>🔗 Tautan Cepat</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Tentang Kami</a></li>
+                    <li><a href="https://api.whatsapp.com/send?phone=6285878461663&text=Halo%20Admin%20Ratu%20Pentol,%20saya%20ingin%20bertanya%20sesuatu..." target="_blank">Hubungi Kami</a></li>
+                </ul>
+            </div>
+            <div class="footer-col footer-center">
+                <div class="brand-logo">Ratu Pentol</div>
+                <p style="color: var(--cream); font-weight: bold; margin-bottom: 5px;">📞 Delivery Order</p>
+                <div class="delivery-number">0858-7846-1663</div>
+            </div>
+            <div class="footer-col">
+                <h3>📱 Ikuti Kami</h3>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">📷</a>
+                    <a href="#" class="social-icon">🎵</a>
+                    <a href="#" class="social-icon">💬</a>
+                </div>
+                <div class="footer-contact">
+                    <p>📧 ratupentolsedap.com</p>
+                    <p>📍 Candukmarga, Kedungbenda, Kec. Kemangkon, Kabupaten Purbalingga, Jawa Tengah 53381</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom"><p><strong>Ratu Pentol by KARTIKA FOOD</strong> © 2026. Pentol Enak, Sedap, Gurih, Mantap. 🔥</p></div>
+    </footer>
+
+    <div class="modal-overlay" id="cart-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>🛒 Keranjangmu</h2>
+                <button class="close-btn" onclick="tutupKeranjang()">✕</button>
+            </div>
+            <div class="cart-items-container" id="cart-items-container"></div>
+            <div class="modal-footer">
+                <div class="total-price" id="cart-total-price">Total: Rp 0</div>
+                <button class="checkout-btn" onclick="prosesCheckout()"> Pesan Sekarang via WA</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="detail-modal">
+        <div class="modal-box" style="text-align: center;">
+            <div class="modal-header">
+                <h2 id="detail-nama">Nama Produk</h2>
+                <button class="close-btn" onclick="tutupDetailProduk()">✕</button>
+            </div>
+            
+            <div id="detail-img" class="product-img" style="height: 220px; margin-bottom: 1.5rem;"></div>
+            
+            <p id="detail-deskripsi" style="color: var(--text-light); margin-bottom: 1.5rem; font-size: 1.1rem;"></p>
+            <div class="total-price" id="detail-harga" style="color: var(--clay-accent); margin-bottom: 1.5rem;">Rp 0</div>
+            
+            <button class="checkout-btn" id="detail-add-btn" style="background: linear-gradient(135deg, #FFD93D 0%, #FF8C42 100%); box-shadow: 0 5px 0 #E67E22;">Tambah ke Keranjang</button>
+        </div>
+    </div>
+
+    <script>
+        function filterMenu(kategoriTerpilih) {
+            const tabs = document.querySelectorAll('.clay-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+                if(tab.getAttribute('onclick').includes(kategoriTerpilih)) {
+                    tab.classList.add('active');
+                }
+            });
+
+            const cards = document.querySelectorAll('.clay-card');
+            cards.forEach(card => {
+                const kategoriCard = card.getAttribute('data-kategori');
+                if (kategoriTerpilih === 'semua') {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = (kategoriCard === kategoriTerpilih) ? 'flex' : 'none';
+                }
+            });
+        }
+
+        let keranjang = [];
+
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+        }
+
+        function tambahKeKeranjang(event, namaProduk, hargaProduk, ikonProduk) {
+            event.stopPropagation(); 
+
+            let produkAda = keranjang.find(item => item.nama === namaProduk);
+            if (produkAda) {
+                produkAda.jumlah += 1;
+            } else {
+                keranjang.push({ nama: namaProduk, harga: hargaProduk, ikon: ikonProduk, jumlah: 1 });
+            }
+
+            const tombolDiklik = event.target;
+            const tombolKeranjang = document.querySelector('.cart-btn');
+
+            const rectAwal = tombolDiklik.getBoundingClientRect();
+            const itemTerbang = document.createElement('div');
+            itemTerbang.classList.add('flying-item');
+            itemTerbang.innerText = ikonProduk;
+            itemTerbang.style.left = rectAwal.left + 'px';
+            itemTerbang.style.top = rectAwal.top + 'px';
+            
+            document.body.appendChild(itemTerbang);
+
+            const rectTujuan = tombolKeranjang.getBoundingClientRect();
+
+            setTimeout(() => {
+                itemTerbang.style.left = (rectTujuan.left + rectTujuan.width / 2 - 15) + 'px';
+                itemTerbang.style.top = (rectTujuan.top + rectTujuan.height / 2 - 15) + 'px';
+                itemTerbang.style.transform = 'scale(0.1)';
+                itemTerbang.style.opacity = '0';
+            }, 10);
+
+            setTimeout(() => {
+                itemTerbang.remove();
+                tombolKeranjang.classList.add('cart-bump');
+                updateAngkaNotifKeranjang();
+                
+                setTimeout(() => {
+                    tombolKeranjang.classList.remove('cart-bump');
+                }, 300);
+            }, 600);
+        }
+
+        /* --- FUNGSI BARU UNTUK NGURANGI KERANJANG --- */
+        function kurangiDariKeranjang(namaProduk) {
+            let index = keranjang.findIndex(item => item.nama === namaProduk);
+            if (index !== -1) {
+                if (keranjang[index].jumlah > 1) {
+                    keranjang[index].jumlah -= 1;
+                } else {
+                    // Hapus dari keranjang kalau jumlahnya sisa 1 lalu ditekan minus
+                    keranjang.splice(index, 1);
+                }
+                renderDaftarKeranjang(); // Render ulang isinya
+                updateAngkaNotifKeranjang(); // Update angkanya di atas
+            }
+        }
+
+        function bukaDetailProduk(nama, deskripsi, harga, bgGambar, ikon) {
+            document.getElementById('detail-nama').innerText = nama;
+            document.getElementById('detail-deskripsi').innerText = deskripsi;
+            document.getElementById('detail-harga').innerText = formatRupiah(harga);
+            
+            const detailImg = document.getElementById('detail-img');
+            
+            if (bgGambar.includes('.jpg') || bgGambar.includes('.png') || bgGambar.includes('.jpeg')) {
+                detailImg.style.backgroundImage = `url('${bgGambar}')`;
+                detailImg.style.backgroundSize = 'cover';
+                detailImg.style.backgroundPosition = 'center';
+                detailImg.style.backgroundColor = 'transparent';
+                detailImg.innerHTML = '';
+            } else {
+                detailImg.style.backgroundImage = 'none';
+                detailImg.style.backgroundColor = bgGambar;
+                detailImg.innerHTML = ikon;
+            }
+
+            const btnTambah = document.getElementById('detail-add-btn');
+            btnTambah.onclick = function(event) {
+                tambahKeKeranjang(event, nama, harga, ikon);
+                tutupDetailProduk();
+            };
+
+            document.getElementById('detail-modal').style.display = 'flex';
+        }
+
+        function tutupDetailProduk() {
+            document.getElementById('detail-modal').style.display = 'none';
+        }
+
+        function updateAngkaNotifKeranjang() {
+            let totalBarang = keranjang.reduce((total, item) => total + item.jumlah, 0);
+            document.getElementById('cart-count').innerText = totalBarang > 0 ? `(${totalBarang})` : '';
+        }
+
+        function bukaKeranjang() {
+            document.getElementById('cart-modal').style.display = 'flex';
+            renderDaftarKeranjang();
+        }
+
+        function tutupKeranjang() {
+            document.getElementById('cart-modal').style.display = 'none';
+        }
+
+        function renderDaftarKeranjang() {
+            const wadahKeranjang = document.getElementById('cart-items-container');
+            const teksTotal = document.getElementById('cart-total-price');
+            
+            wadahKeranjang.innerHTML = '';
+            let totalBayar = 0;
+
+            if (keranjang.length === 0) {
+                wadahKeranjang.innerHTML = '<p style="text-align:center; margin-top:2rem; color:var(--text-light); font-size:1.1rem;">🛒 Yah, keranjangmu masih kosong nih :(</p>';
+            } else {
+                keranjang.forEach(item => {
+                    let subTotal = item.harga * item.jumlah;
+                    totalBayar += subTotal;
+                    // --- DITAMBAHIN TOMBOL MINUS DI SINI ---
+                    wadahKeranjang.innerHTML += `
+                        <div class="cart-item">
+                            <div style="display:flex; gap:10px; align-items:center;">
+                                <div style="font-size:2.5rem;">${item.ikon}</div>
+                                <div class="cart-item-info">
+                                    <h4>${item.nama}</h4>
+                                    <small>${formatRupiah(item.harga)} x ${item.jumlah}</small>
+                                </div>
+                            </div>
+                            <div style="display:flex; align-items:center; gap: 15px;">
+                                <div class="cart-item-price">${formatRupiah(subTotal)}</div>
+                                <button class="min-btn" title="Kurangi 1" onclick="kurangiDariKeranjang('${item.nama}')">-</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            teksTotal.innerText = `Total: ${formatRupiah(totalBayar)}`;
+        }
+
+        function prosesCheckout() {
+            if (keranjang.length === 0) {
+                alert("🛒 Pilih jajanan dulu ya sebelum pesen!");
+                return;
+            }
+            
+            let teksPesanan = "Halo Admin *Ratu Pentol*, saya mau pesan:%0A%0A"; 
+            let totalBayar = 0;
+
+            keranjang.forEach(item => {
+                let subTotal = item.harga * item.jumlah;
+                totalBayar += subTotal;
+                teksPesanan += `- ${item.nama} (${item.jumlah}x) = ${formatRupiah(subTotal)}%0A`;
+            });
+            
+            teksPesanan += `%0A*Total Bayar: ${formatRupiah(totalBayar)}*%0A%0AMohon info cara pembayarannya ya. Terima kasih!`;
+            
+            const nomorWhatsApp = "6285878461663"; 
+            const linkWA = `https://api.whatsapp.com/send?phone=${nomorWhatsApp}&text=${teksPesanan}`;
+            
+            keranjang = [];
+            tutupKeranjang();
+            updateAngkaNotifKeranjang();
+
+            window.location.href = linkWA;
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('tampil');
+                    }
+                });
+            });
+
+            const elemenTersembunyi = document.querySelectorAll('.fade-in');
+            elemenTersembunyi.forEach((el) => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
